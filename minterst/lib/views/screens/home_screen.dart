@@ -115,30 +115,30 @@ class _HomeScreenState extends State<HomeScreen> {
           );
         },
       ),
-      bottomNavigationBar: BottomNavigationBar(
-        type: BottomNavigationBarType.fixed,
-        selectedItemColor: Colors.black,
-        unselectedItemColor: Colors.grey,
-        currentIndex: 0,
-        items: const [
-          BottomNavigationBarItem(
-            icon: Icon(Icons.home),
-            label: 'Home',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.search),
-            label: 'Search',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.add_box_outlined),
-            label: 'Add',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.person_outline),
-            label: 'Profile',
-          ),
-        ],
-      ),
+  //    bottomNavigationBar: BottomNavigationBar(
+  //      type: BottomNavigationBarType.fixed,
+  //      selectedItemColor: Colors.black,
+  //      unselectedItemColor: Colors.grey,
+  //      currentIndex: 0,
+  //      items: const [
+  //        BottomNavigationBarItem(
+  //          icon: Icon(Icons.home),
+  //          label: 'Home',
+  //        ),
+  //        BottomNavigationBarItem(
+  //          icon: Icon(Icons.search),
+  //          label: 'Search',
+  //        ),
+  //        BottomNavigationBarItem(
+  //          icon: Icon(Icons.add_box_outlined),
+  //          label: 'Add',
+  //        ),
+  //        BottomNavigationBarItem(
+  //          icon: Icon(Icons.person_outline),
+  //          label: 'Profile',
+  //        ),
+  //      ],
+  //    ),
     );
   }
 }

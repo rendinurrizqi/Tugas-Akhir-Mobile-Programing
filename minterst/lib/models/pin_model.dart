@@ -1,7 +1,9 @@
 class PinModel {
-  final String id;
+  final int id;
   final String imageUrl;
   final String title;
+  
+  // Field tambahan agar PinCard tidak error
   final String author;
   final String authorImage;
   final int likes;
@@ -17,12 +19,25 @@ class PinModel {
 
   factory PinModel.fromJson(Map<String, dynamic> json) {
     return PinModel(
-      id: json['id'] ?? '',
-      imageUrl: json['urls']?['regular'] ?? 'https://picsum.photos/400/600',
-      title: json['alt_description'] ?? 'Beautiful Image',
-      author: json['user']?['name'] ?? 'Anonymous',
-      authorImage: json['user']?['profile_image']?['small'] ?? 'https://i.pravatar.cc/150',
-      likes: json['likes'] ?? 0,
+      id: json['id'],
+      // Ambil gambar ukuran besar
+      imageUrl: json['src']['large'] ?? 'https://via.placeholder.com/300',
+      
+      // Jika 'alt' kosong, pakai nama fotografer sebagai judul
+      title: (json['alt'] == null || json['alt'] == "") 
+          ? "Beautiful Photo" 
+          : json['alt'],
+      
+      // Ambil nama fotografer
+      author: json['photographer'] ?? 'Unknown',
+      
+      // TRIK: Karena Pexels tidak kasih foto profil, kita pakai layanan avatar generator
+      // yang membuat gambar inisial berdasarkan nama fotografer.
+      authorImage: 'https://ui-avatars.com/api/?name=${json['photographer']}&background=random&color=fff',
+      
+      // TRIK: Pexels API gratis tidak kasih jumlah likes, jadi kita buat angka random 
+      // agar tampilan UI tetap bagus (contoh: id dibagi 100)
+      likes: (json['id'] % 500) + 10, 
     );
   }
 }
